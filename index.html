@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SimpleDislexic: free word predictor for people with dyslexia</title>
+  <meta name="description" content="SimpleDislexic is a free, open-source word predictor for people with dyslexia. No account, no tracking, and it works offline. For Windows and Linux.">
+  <meta name="theme-color" content="#0b1033">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SimpleDislexic">
+  <meta property="og:description" content="A free, open-source word predictor for people with dyslexia.">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="preload" href="assets/lexend.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Icons used more than once -->
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m-5-4.5 5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5ZM15.5 9a4 4 0 0 1 0 6m2.7-9a8 8 0 0 1 0 12"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h11v11H9ZM15 9V4H4v11h5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M10.2 5.2L10.4 2.3L13.6 2.3L13.8 5.2L15.5 5.9L17.7 4.0L20.0 6.3L18.1 8.5L18.8 10.2L21.7 10.4L21.7 13.6L18.8 13.8L18.1 15.5L20.0 17.7L17.7 20.0L15.5 18.1L13.8 18.8L13.6 21.7L10.4 21.7L10.2 18.8L8.5 18.1L6.3 20.0L4.0 17.7L5.9 15.5L5.2 13.8L2.3 13.6L2.3 10.4L5.2 10.2L5.9 8.5L4.0 6.3L6.3 4.0L8.5 5.9Z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 12h12"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" d="M12 5v.01M12 12v.01M12 19v.01"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 11h12v9H6Zm2.5 0V7.5a3.5 3.5 0 0 1 6.8-1.2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 100 100"><path fill="currentColor" stroke="currentColor" stroke-width="7" stroke-linejoin="round" d="m50 8 12.4 27.6 30.1 3.2-22.5 20.3 6.3 29.6L50 73.6 23.7 88.7 30 59.1 7.5 38.8l30.1-3.2Z"/></symbol>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#main">
+        <img src="assets/icon.png" width="40" height="40" alt="">
+        <span>SimpleDislexic</span>
+      </a>
+      <div class="topbar-actions">
+        <a class="btn btn-quiet btn-small btn-github" href="https://github.com/ProgramSimple/SimpleDislexic">
+          <svg aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span>
+        </a>
+        <button class="btn btn-star btn-small" type="button" data-download command="show-modal" commandfor="downloads">Download</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap">
+      <div class="hero">
+        <svg class="hero-star" aria-hidden="true"><use href="#i-star"/></svg>
+        <div class="hero-text">
+          <h1>A free, <span class="nowrap">open-source</span> word predictor for people with dyslexia</h1>
+          <p>An alternative to Lexibar™. No account, no tracking, and it works offline.</p>
+          <div class="hero-actions">
+            <button class="btn btn-star" type="button" data-download command="show-modal" commandfor="downloads">
+              <svg aria-hidden="true"><use href="#i-download"/></svg>Download
+            </button>
+            <a class="btn btn-quiet" href="https://github.com/ProgramSimple/SimpleDislexic">
+              <svg aria-hidden="true"><use href="#i-github"/></svg>GitHub
+            </a>
+          </div>
+          <p class="hero-note">For Windows and Linux. macOS is coming soon.</p>
+        </div>
+        <div class="hero-shot">
+          <div class="window app" role="img" aria-label="The SimpleDislexic window: a writing box at the top, with space for word ideas below it.">
+            <div class="app-bar"><img src="assets/icon.png" width="24" height="24" alt=""><b>SimpleDislexic</b><i class="key">EN</i><svg><use href="#i-settings"/></svg><svg><use href="#i-minus"/></svg><svg><use href="#i-close"/></svg></div>
+            <div class="app-write is-empty">Type here… Tab or Ctrl+1-9 picks a word</div>
+            <div class="app-tools"><svg><use href="#i-sound"/></svg><svg class="dim"><use href="#i-copy"/></svg><svg class="dim"><use href="#i-trash"/></svg></div>
+            <div class="app-label">Next word<svg><use href="#i-more"/></svg></div>
+            <div class="app-hint">Start typing - word ideas will appear here.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features wrap" aria-labelledby="features-title">
+      <h2 id="features-title">Features</h2>
+
+      <div class="slideshow" role="group" aria-roledescription="slideshow" aria-labelledby="features-title">
+        <div class="slides" id="slides" tabindex="0" role="group" aria-label="Slides. Use the left and right arrow keys.">
+
+          <article class="slide" aria-label="1 of 5">
+            <div class="shot panel">
+              <div class="window app" role="img" aria-label="The SimpleDislexic window: a writing box at the top, with space for word ideas below it.">
+                <div class="app-bar"><img src="assets/icon.png" width="24" height="24" alt=""><b>SimpleDislexic</b><i class="key">EN</i><svg><use href="#i-settings"/></svg><svg><use href="#i-minus"/></svg><svg><use href="#i-close"/></svg></div>
+                <div class="app-write is-empty">Type here… Tab or Ctrl+1-9 picks a word</div>
+                <div class="app-tools"><svg><use href="#i-sound"/></svg><svg class="dim"><use href="#i-copy"/></svg><svg class="dim"><use href="#i-trash"/></svg></div>
+                <div class="app-label">Next word<svg><use href="#i-more"/></svg></div>
+                <div class="app-hint">Start typing - word ideas will appear here.</div>
+              </div>
+            </div>
+            <div class="slide-text">
+              <h3>Clean &amp; Modern UI</h3>
+              <p>Write in one simple box. Word ideas appear right below it.</p>
+              <p>Pick a word with a click or a keyboard shortcut, and keep writing.</p>
+            </div>
+          </article>
+
+          <article class="slide" aria-label="2 of 5">
+            <div class="shot panel">
+              <div class="window app app-ai" role="img" aria-label="The word Communication typed in the app, with suggestions below it and a panel that explains what the word means.">
+                <div class="app-bar"><img src="assets/icon.png" width="24" height="24" alt=""><b>SimpleDislexic</b><i class="key">EN</i><svg><use href="#i-settings"/></svg><svg><use href="#i-minus"/></svg><svg><use href="#i-close"/></svg></div>
+                <div class="app-columns">
+                  <div>
+                    <div class="app-write">Communication</div>
+                    <div class="app-tools"><svg><use href="#i-sound"/></svg><svg><use href="#i-copy"/></svg><svg><use href="#i-trash"/></svg><span>1 word</span></div>
+                    <div class="app-label">Suggestions<svg><use href="#i-more"/></svg></div>
+                    <ul class="app-words">
+                      <li class="is-first"><i class="key">1</i>Communication<svg><use href="#i-sound"/></svg></li>
+                      <li><i class="key">2</i>Communications<svg><use href="#i-sound"/></svg></li>
+                      <li><i class="key">3</i>Connection<svg><use href="#i-sound"/></svg></li>
+                      <li><i class="key">4</i>Communicating<svg><use href="#i-sound"/></svg></li>
+                    </ul>
+                  </div>
+                  <div class="app-meaning">
+                    <div class="app-meaning-title"><b>Meaning of “Communication”</b><svg><use href="#i-close"/></svg></div>
+                    <p>Meaning: The act of sharing thoughts or information.</p>
+                    <p>Example: Good communication helps a team work well.</p>
+                    <div class="app-buttons"><i>Copy</i><i>Read aloud</i></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="slide-text">
+              <h3>AI Features</h3>
+              <ul>
+                <li>Word definitions</li>
+                <li>Improve sentences</li>
+                <li>Translation</li>
+              </ul>
+              <p><strong>Exam Mode</strong> turns every AI feature off.</p>
+              <p class="note">The AI runs on your own computer. It needs <a href="https://ollama.com">Ollama</a> (free) and one model download. After that, it works offline.</p>
+            </div>
+          </article>
+
+          <article class="slide" aria-label="3 of 5">
+            <div class="shot panel">
+              <div class="window app app-settings" role="img" aria-label="The Appearance settings: app language, theme, font, text size, interface size and letter spacing.">
+                <div class="app-bar"><img src="assets/icon.png" width="24" height="24" alt=""><b>SimpleDislexic – Settings</b><svg><use href="#i-minus"/></svg><svg><use href="#i-close"/></svg></div>
+                <div class="app-columns">
+                  <div class="app-nav">
+                    <i class="search">Search settings</i>
+                    <i class="on">Appearance</i><i>Typing &amp; language</i><i>My words</i><i>Read aloud</i><i>AI mode</i><i>Exam mode</i><i>About</i>
+                  </div>
+                  <div>
+                    <div class="app-heading">Appearance</div>
+                    <ul class="app-rows">
+                    <li class="wide"><span><b>App language</b></span><span class="seg"><i class="on">System</i><i>English</i><i>Français</i><i>Español</i></span></li>
+                    <li class="wide"><span><b>Theme</b></span><span class="seg"><i>System</i><i>Light</i><i class="on">Dark</i><i>Custom</i></span></li>
+                    <li><span><b>Font</b></span><span class="select">System default<svg><use href="#i-down"/></svg></span></li>
+                    <li><span><b>Text size</b></span><span class="slider"><i class="track"></i>15 px<svg><use href="#i-lock"/></svg></span></li>
+                    <li><span><b>Interface size</b></span><span class="slider"><i class="track"></i>100%<svg><use href="#i-lock"/></svg></span></li>
+                    <li><span><b>Extra letter and word spacing</b></span><span class="switch"></span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="slide-text">
+              <h3>Highly Customizable Settings</h3>
+              <p>Change the theme, colours, font, text size, letter spacing and animations.</p>
+              <p>The search box finds any setting, even with spelling mistakes.</p>
+            </div>
+          </article>
+
+          <article class="slide" aria-label="4 of 5">
+            <div class="shot panel">
+              <div class="window">
+                <p class="window-title"><img src="assets/icon.png" width="24" height="24" alt="">simpledislexic</p>
+                <ul class="files">
+                  <li><b>predictor</b><span>finds the right word</span></li>
+                  <li><b>ai</b><span>local AI and Exam Mode</span></li>
+                  <li><b>textinput</b><span>typing in other apps</span></li>
+                  <li><b>qml</b><span>windows and buttons</span></li>
+                  <li><b>data</b><span>word lists</span></li>
+                </ul>
+              </div>
+            </div>
+            <div class="slide-text">
+              <h3>Open-sourced Project</h3>
+              <p>All the code is public, under the MIT licence.</p>
+              <p>Anyone can read it, check it, or help make it better.</p>
+              <p><a class="more" href="https://github.com/ProgramSimple/SimpleDislexic">See the code on GitHub <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+            </div>
+          </article>
+
+          <article class="slide" aria-label="5 of 5">
+            <div class="shot panel">
+              <div class="window">
+                <p class="window-title"><img src="assets/icon.png" width="24" height="24" alt="">You type, it understands</p>
+                <ul class="words">
+                  <li><span>fone</span><svg role="img" aria-label="becomes"><use href="#i-arrow"/></svg><b>phone</b></li>
+                  <li><span>enuf</span><svg role="img" aria-label="becomes"><use href="#i-arrow"/></svg><b>enough</b></li>
+                  <li><span>becuase</span><svg role="img" aria-label="becomes"><use href="#i-arrow"/></svg><b>because</b></li>
+                  <li><span>dinasor</span><svg role="img" aria-label="becomes"><use href="#i-arrow"/></svg><b>dinosaur</b></li>
+                </ul>
+              </div>
+            </div>
+            <div class="slide-text">
+              <h3>Made for Education</h3>
+              <p>Spell a word the way it sounds. SimpleDislexic finds the one you mean.</p>
+              <p>For tests, a teacher can lock Exam Mode with a password.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="controls" hidden>
+          <button class="round" type="button" data-step="-1" aria-label="Previous feature" aria-controls="slides"><svg class="flip" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <div class="dots"></div>
+          <button class="round" type="button" data-step="1" aria-label="Next feature" aria-controls="slides"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+        <p class="sr-only" id="slide-status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p><a href="https://github.com/ProgramSimple/SimpleDislexic">SimpleDislexic on GitHub</a></p>
+      <p>Free and open source. The source code is under the <a href="https://github.com/ProgramSimple/SimpleDislexic/blob/HEAD/LICENSE">MIT licence</a>.</p>
+      <p>Lexibar™ is a trademark of its owner. SimpleDislexic is not affiliated with Lexibar™.</p>
+    </div>
+  </footer>
+
+  <dialog id="downloads" aria-labelledby="downloads-title">
+    <div class="dialog-body">
+      <div class="dialog-head">
+        <h2 id="downloads-title">Download SimpleDislexic</h2>
+        <button class="round" type="button" data-close aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <p class="dialog-status" id="download-status" role="status">Checking for the latest version…</p>
+
+      <!-- These links always work. script.js swaps in the newest release when GitHub answers. -->
+      <h3>Windows</h3>
+      <a class="option" data-asset="exe" href="https://github.com/ProgramSimple/SimpleDislexic/releases/download/v1.0.0/SimpleDislexic-1.0.0-Setup.exe">
+        <span><b>Windows 11</b><small>.exe installer, <i data-info>version 1.0.0, 102 MB</i></small></span>
+        <svg aria-hidden="true"><use href="#i-download"/></svg>
+      </a>
+
+      <h3>Linux</h3>
+      <a class="option" data-asset="deb" href="https://github.com/ProgramSimple/SimpleDislexic/releases/download/v1.0.0/simpledislexic_1.0.0-1_amd64.deb">
+        <span><b>Debian and Ubuntu</b><small>.deb package, <i data-info>version 1.0.0, 165 MB</i></small></span>
+        <svg aria-hidden="true"><use href="#i-download"/></svg>
+      </a>
+      <a class="option" data-asset="rpm" href="https://github.com/ProgramSimple/SimpleDislexic/releases/download/v1.0.0/simpledislexic-1.0.0-1.x86_64.rpm">
+        <span><b>Fedora</b><small>.rpm package, <i data-info>version 1.0.0, 171 MB</i></small></span>
+        <svg aria-hidden="true"><use href="#i-download"/></svg>
+      </a>
+      <div class="option is-soon">
+        <span><b>Other Linux</b><small>.tar.xz archive</small></span>
+        <em>Soon</em>
+      </div>
+
+      <h3>macOS</h3>
+      <div class="option is-soon">
+        <span><b>Mac</b><small>Not ready yet</small></span>
+        <em>Soon</em>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
